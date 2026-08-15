@@ -1,0 +1,87 @@
+:root{
+  --ink:#0f1420; --panel:#171e2c; --panel-2:#1e2738; --line:#2a3446;
+  --text:#eef2f7; --muted:#8996ab;
+  --amber:#ffb020; --mint:#38d9a9; --coral:#ff6b5e; --blue:#7c9cff; --violet:#b892ff;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(255,176,32,0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(124,156,255,0.06), transparent 60%),
+    var(--ink);
+  color:var(--text); font-family:'Inter',sans-serif;
+  min-height:100vh;
+}
+.hidden{ display:none !important; }
+
+/* ---------- upload screen ---------- */
+#uploadScreen{
+  max-width:640px; margin:0 auto; padding:32px 18px 60px;
+}
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:6px;}
+h1{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:34px; line-height:1.05; letter-spacing:0.01em; margin-bottom:8px;}
+.lede{color:var(--muted); font-size:14px; line-height:1.6; margin-bottom:28px;}
+.lede b{color:var(--text);}
+
+.install-btn{ margin-bottom:18px; }
+
+.dropzone{
+  border:2px dashed var(--line); border-radius:14px; padding:36px 20px;
+  text-align:center; cursor:pointer; background:var(--panel); transition:all .15s ease;
+  margin-bottom:22px;
+}
+.dropzone:hover, .dropzone.dragover{ border-color:var(--amber); background:var(--panel-2); }
+.dropzone .icon{ font-size:32px; margin-bottom:10px; }
+.dropzone .primary{ font-weight:600; font-size:15px; margin-bottom:4px; }
+.dropzone .secondary{ color:var(--muted); font-size:12.5px; }
+.dropzone .filename{ margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--mint); word-break:break-all; }
+
+.card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 18px 6px; margin-bottom:18px;}
+.card h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px; margin-bottom:2px;}
+.card .note{font-size:12px; color:var(--muted); margin-bottom:14px; line-height:1.5;}
+
+.field-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; margin-bottom:14px;}
+.field{display:flex; flex-direction:column; gap:5px;}
+.field label{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:600;}
+.field input, .field select{
+  background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+  border-radius:7px; padding:9px 10px; font-family:'JetBrains Mono',monospace; font-size:13px;
+}
+.field input:focus, .field select:focus{ outline:none; border-color:var(--amber); }
+
+details.advanced{ margin-bottom:16px; }
+details.advanced summary{ cursor:pointer; color:var(--muted); font-size:12.5px; font-family:'JetBrains Mono',monospace; padding:6px 0; }
+details.advanced .field-grid{ margin-top:12px; }
+
+.btn{
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px; letter-spacing:0.02em;
+  background:var(--amber); color:#1a1400; border:none; border-radius:10px;
+  padding:13px 20px; cursor:pointer; width:100%; transition:opacity .15s ease;
+}
+.btn:disabled{ opacity:0.4; cursor:not-allowed; }
+.btn:not(:disabled):hover{ opacity:0.92; }
+.btn.secondary{
+  background:var(--panel-2); color:var(--text); border:1px solid var(--line);
+  font-size:14px; width:auto; padding:9px 16px;
+}
+
+#status{ margin-top:14px; font-size:12.5px; color:var(--muted); line-height:1.5; min-height:18px; }
+#status.error{ color:var(--coral); }
+
+.privacy-note{
+  display:flex; gap:8px; align-items:flex-start; background:var(--panel-2);
+  border-left:3px solid var(--blue); padding:10px 12px; border-radius:6px;
+  font-size:12px; line-height:1.5; color:var(--muted); margin-top:20px;
+}
+.privacy-note b{ color:var(--blue); }
+
+/* ---------- report screen ---------- */
+#reportScreen{ display:flex; flex-direction:column; height:100vh; }
+#reportScreen.hidden{ display:none !important; }
+.report-toolbar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line);
+  flex:0 0 auto; gap:10px;
+}
+.report-toolbar .actions{ display:flex; gap:8px; }
+#reportFrame{ flex:1 1 auto; width:100%; border:none; background:var(--ink); }

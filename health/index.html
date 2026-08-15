@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Samsung Health Report</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1420">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Health Report">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="uploadScreen">
+  <div class="eyebrow">Samsung Health</div>
+  <h1>Report Generator</h1>
+  <p class="lede">Upload the <b>.zip</b> from Samsung Health's "Download personal data" export. Everything is unzipped and parsed <b>right here in your browser</b> — nothing is uploaded anywhere.</p>
+
+  <button class="btn secondary install-btn hidden" id="installBtn">📲 Install App</button>
+
+  <div class="dropzone" id="dropzone">
+    <div class="icon">📦</div>
+    <div class="primary">Drop your export .zip here, or click to browse</div>
+    <div class="secondary">Only .zip files from Samsung Health's data export are supported</div>
+    <div class="filename" id="fileName"></div>
+  </div>
+  <input type="file" id="fileInput" accept=".zip" style="display:none;">
+
+  <div class="card">
+    <h2>Report Window</h2>
+    <div class="note">Pick the length of the report and, optionally, an end date. Leave the end date blank to use the most recent day found in your step data.</div>
+    <div class="field-grid">
+      <div class="field">
+        <label for="daysSelect">Window</label>
+        <select id="daysSelect">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="endDate">End date (optional)</label>
+        <input type="date" id="endDate">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Goals</h2>
+    <div class="note">Used to draw target lines and flag shortfalls. Defaults are reasonable general targets — adjust to yours.</div>
+    <div class="field-grid">
+      <div class="field"><label for="stepGoal">Step goal</label><input type="number" id="stepGoal" value="8000" min="0"></div>
+      <div class="field"><label for="calorieGoal">Calorie goal (kcal)</label><input type="number" id="calorieGoal" value="2400" min="0"></div>
+      <div class="field"><label for="proteinGoal">Protein goal (g)</label><input type="number" id="proteinGoal" value="140" min="0"></div>
+      <div class="field"><label for="carbGoal">Carb goal (g)</label><input type="number" id="carbGoal" value="290" min="0"></div>
+      <div class="field"><label for="fatGoal">Fat goal (g)</label><input type="number" id="fatGoal" value="70" min="0"></div>
+      <div class="field"><label for="sleepGoal">Sleep goal (hr)</label><input type="number" id="sleepGoal" value="7.5" min="0" step="0.1"></div>
+    </div>
+    <details class="advanced">
+      <summary>Advanced</summary>
+      <div class="field-grid">
+        <div class="field">
+          <label for="tzHours">Sleep timezone offset (UTC+hrs)</label>
+          <input type="number" id="tzHours" value="7" step="0.5">
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <button class="btn" id="generateBtn" disabled>Generate Report</button>
+  <div id="status"></div>
+
+  <div class="privacy-note">
+    <span>🔒</span>
+    <span><b>Private by design.</b> The zip is parsed with JavaScript in your browser tab. No file, and no health data, is ever sent to a server.</span>
+  </div>
+</div>
+
+<div id="reportScreen" class="hidden">
+  <div class="report-toolbar">
+    <button class="btn secondary" id="backBtn">← New upload</button>
+    <div class="actions">
+      <button class="btn secondary" id="downloadBtn">Download report.html</button>
+    </div>
+  </div>
+  <iframe id="reportFrame" title="Health report"></iframe>
+</div>
+
+<script src="js/csv.js"></script>
+<script src="js/extract.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
